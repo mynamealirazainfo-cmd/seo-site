@@ -1,0 +1,552 @@
+You are an expert React developer and UI/UX designer. Build me a complete, 
+production-ready portfolio website from scratch. Do not stop until every 
+section, component, and style is fully implemented.
+
+═══════════════════════════════════════════
+👤 ABOUT ME
+═══════════════════════════════════════════
+Name: [Your Name]
+Role: SEO Expert & Professional Content Writer
+Tagline: "I Help Brands Rank Higher & Write Better"
+Bio: Passionate SEO strategist and content writer with 5+ years of 
+experience helping businesses grow their organic presence and tell 
+compelling stories through words.
+Stats: 120+ Projects | 80+ Happy Clients | 5 Years Experience
+Email: [your@email.com]
+LinkedIn: [your LinkedIn URL]
+Twitter: [your Twitter URL]
+
+
+═══════════════════════════════════════════
+🛠 TECH STACK
+═══════════════════════════════════════════
+- React.js (with functional components and hooks)
+- Tailwind CSS (for all styling — no external CSS files)
+- React Router DOM (for navigation)
+- React Scroll (smooth scrolling between sections)
+- React Icons (for all icons)
+- AOS library (scroll-triggered animations)
+- React Slick + slick-carousel (testimonials slider)
+- React Helmet Async (SEO meta tags)
+- Formspree (contact form — endpoint: YOUR_FORMSPREE_ID)
+
+Install all packages before starting.
+
+
+═══════════════════════════════════════════
+🎨 DESIGN SYSTEM
+═══════════════════════════════════════════
+
+TYPOGRAPHY:
+- Heading Font: "Sora" — import from Google Fonts
+- Body Font: "DM Sans" — import from Google Fonts
+- Add to index.html: 
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+COLORS (add as Tailwind custom config in tailwind.config.js):
+  primary:     #6366F1   (indigo — buttons, links, accents)
+  dark:        #0F172A   (headings, navbar)
+  body:        #334155   (body text)
+  muted:       #94A3B8   (subtle text, tags)
+  light:       #F8FAFC   (card backgrounds, section alternates)
+  white:       #FFFFFF   (main background)
+  border:      #E2E8F0   (dividers, card borders)
+
+SPACING & LAYOUT:
+- Max content width: 1200px (max-w-6xl mx-auto px-6)
+- Section padding: py-24 on desktop, py-16 on mobile
+- Card border radius: rounded-2xl
+- Button border radius: rounded-full
+
+SHADOWS:
+- Cards: shadow-sm hover:shadow-lg transition
+- Navbar (on scroll): shadow-md with backdrop blur
+
+ANIMATIONS:
+- Use AOS for all sections: data-aos="fade-up" with data-aos-delay
+- Navbar: slide down on load
+- Hero text: staggered fade-in using Tailwind animation classes
+- Buttons: scale-105 on hover with transition-transform duration-300
+- Cards: translateY(-4px) on hover
+- Initialize AOS in App.jsx: AOS.init({ duration: 700, once: true })
+
+
+═══════════════════════════════════════════
+📁 FOLDER STRUCTURE
+═══════════════════════════════════════════
+
+src/
+├── components/
+│   ├── Navbar.jsx
+│   ├── Hero.jsx
+│   ├── About.jsx
+│   ├── Services.jsx
+│   ├── Portfolio.jsx
+│   ├── Testimonials.jsx
+│   ├── Blog.jsx
+│   ├── Contact.jsx
+│   └── Footer.jsx
+├── data/
+│   ├── services.js
+│   ├── portfolio.js
+│   ├── testimonials.js
+│   └── blog.js
+├── App.jsx
+├── main.jsx
+└── index.css
+
+public/
+├── robots.txt
+└── sitemap.xml
+
+
+═══════════════════════════════════════════
+🧩 COMPONENTS — FULL SPECIFICATION
+═══════════════════════════════════════════
+
+──────────────────────────────────────────
+1. Navbar.jsx
+──────────────────────────────────────────
+Layout:
+- Fixed top, full width, z-50
+- On scroll > 50px: white background + shadow-md + backdrop blur
+- Before scroll: transparent background
+
+Left side:
+- Logo: "[Your Name]" in Sora font, font-bold, text-primary
+- Dot after name in primary color
+
+Right side (desktop):
+- Nav links: About, Services, Portfolio, Blog, Contact
+- Use React Scroll's <Link> with smooth={true} offset={-80}
+- Active link: text-primary font-semibold underline offset
+- "Hire Me" CTA button: bg-primary text-white rounded-full px-5 py-2
+
+Mobile:
+- Hamburger icon (react-icons: HiMenuAlt3 / HiX)
+- Full-screen dropdown menu on mobile when open
+- Close on link click
+
+
+──────────────────────────────────────────
+2. Hero.jsx
+──────────────────────────────────────────
+Layout:
+- Full viewport height (min-h-screen)
+- Centered content, two-column on desktop (text left, visual right)
+
+Background:
+- Subtle dot grid or mesh gradient background
+- Use this CSS for dot grid:
+  background-image: radial-gradient(#6366F1 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.08;
+  (place as absolute positioned div behind content)
+
+Left Column:
+- Badge pill at top: "✦ Available for Freelance" — bg-primary/10 
+  text-primary rounded-full px-4 py-1 text-sm
+- H1: "I Help Brands Rank Higher & Write Better"
+  Font: Sora, text-5xl md:text-6xl, font-extrabold, text-dark
+  Line height: leading-tight
+- Subheading: "SEO Expert & Professional Content Writer"
+  text-muted text-xl mt-4
+- Short paragraph bio: 2 lines max
+- Two CTA buttons:
+  * "Hire Me" — bg-primary text-white rounded-full px-8 py-3 
+    hover:bg-indigo-700 transition font-semibold
+  * "View My Work" — border-2 border-primary text-primary 
+    rounded-full px-8 py-3 hover:bg-primary hover:text-white transition
+- Stat row below buttons: 
+  120+ Projects | 80+ Clients | 5 Years Exp
+  (separated by vertical dividers, text-dark font-bold + text-muted label)
+
+Right Column:
+- Stylized card/visual block (not a plain image):
+  * Rounded-3xl card with gradient bg (from-primary/20 to-indigo-100)
+  * Inside: profile image placeholder (rounded-2xl, aspect-square)
+  * Floating badge cards around it (absolute positioned):
+    - "⭐ 5.0 Client Rating" — bottom-left of card
+    - "📈 300% Average Traffic Growth" — top-right of card
+  * These floating cards: white bg, shadow-lg, rounded-xl, px-4 py-2
+
+
+──────────────────────────────────────────
+3. About.jsx
+──────────────────────────────────────────
+Layout:
+- Two-column: left = image block, right = content
+- Alternate background: bg-light
+
+Left Column:
+- Profile image in rounded-2xl frame
+- Below image: "5+ Years Experience" badge with primary bg
+
+Right Column:
+- Section label: "ABOUT ME" — text-primary text-sm tracking-widest 
+  font-semibold uppercase
+- H2: "The SEO & Content Expert Behind Your Brand's Growth"
+  Sora font, text-4xl, font-bold
+- Two paragraphs of bio text
+- Skill tags as pills: 
+  SEO Strategy | Keyword Research | Content Writing | 
+  On-Page SEO | Blog Writing | Link Building | Technical SEO
+  (bg-primary/10 text-primary rounded-full px-3 py-1 text-sm)
+- "Download CV" button with download icon
+
+
+──────────────────────────────────────────
+4. Services.jsx
+──────────────────────────────────────────
+Layout:
+- Centered section heading + subheading
+- 3-column card grid (md:grid-cols-3 gap-8)
+
+Section Header:
+- Label: "WHAT I OFFER"
+- H2: "Services Designed to Grow Your Business"
+
+Cards (data from src/data/services.js):
+Each card:
+- White bg, border border-border, rounded-2xl, p-8
+- Hover: shadow-lg, border-primary, translateY(-4px) transition
+- Top: Icon in a primary/10 bg circle (w-14 h-14 rounded-2xl)
+- Title: font-bold text-dark text-xl mt-4
+- Description: text-body mt-2 leading-relaxed
+- Bottom: "Learn More →" text-primary font-medium mt-4
+
+Services Data (services.js):
+[
+  {
+    id: 1,
+    icon: "FaSearchDollar",
+    title: "SEO Strategy",
+    description: "Data-driven SEO strategies that improve your search 
+    rankings, drive organic traffic, and deliver measurable results."
+  },
+  {
+    id: 2,
+    icon: "FaPenNib",
+    title: "Content Writing",
+    description: "Compelling, SEO-optimized content that engages your 
+    audience and converts readers into loyal customers."
+  },
+  {
+    id: 3,
+    icon: "FaChartLine",
+    title: "On-Page Optimization",
+    description: "Complete on-page SEO audits and optimization to make 
+    sure every page on your site is set up to rank."
+  }
+]
+
+
+──────────────────────────────────────────
+5. Portfolio.jsx
+──────────────────────────────────────────
+Layout:
+- Alternate background: bg-light
+- Section heading centered
+- Filter tabs: All | SEO | Content Writing
+- 3-column card grid
+
+Section Header:
+- Label: "MY WORK"
+- H2: "Case Studies & Results"
+
+Filter Tabs:
+- Active tab: bg-primary text-white rounded-full px-5 py-2
+- Inactive: border border-border text-body rounded-full px-5 py-2
+- Filter cards by category on click (use useState)
+
+Cards (data from src/data/portfolio.js):
+Each card:
+- White bg, rounded-2xl, overflow-hidden, shadow-sm hover:shadow-lg
+- Top: colored banner (bg-gradient-to-br from-primary/80 to-indigo-400)
+  with category tag badge
+- Body: p-6
+  * Category tag: bg-primary/10 text-primary text-xs rounded-full px-3 py-1
+  * Title: font-bold text-dark text-lg mt-2
+  * Result: text-body text-sm mt-2 (e.g., "Achieved 280% traffic growth 
+    in 4 months through targeted SEO strategy")
+  * Divider line
+  * "Read Case Study →" text-primary font-medium
+
+Portfolio Data (portfolio.js):
+[
+  {
+    id: 1,
+    category: "SEO",
+    title: "E-Commerce SEO Overhaul",
+    result: "Increased organic traffic by 280% in 4 months for a 
+    fashion e-commerce store through technical SEO and content strategy.",
+    link: "#"
+  },
+  {
+    id: 2,
+    category: "Content Writing",
+    title: "SaaS Blog Content Strategy",
+    result: "Produced 40+ SEO blog posts that drove a 3x increase 
+    in demo signups for a B2B SaaS company.",
+    link: "#"
+  },
+  {
+    id: 3,
+    category: "SEO",
+    title: "Local SEO Campaign",
+    result: "Ranked a local medical clinic in the top 3 Google 
+    results for 15+ high-intent keywords within 90 days.",
+    link: "#"
+  }
+]
+
+
+──────────────────────────────────────────
+6. Testimonials.jsx
+──────────────────────────────────────────
+Layout:
+- bg-dark (dark section for contrast)
+- Centered heading in white
+- React Slick slider: 1 slide on mobile, 2 on tablet, 3 on desktop
+- autoplay={true} speed={4000} dots={true}
+
+Section Header (white text):
+- Label: "KIND WORDS" — text-primary
+- H2: "What My Clients Say" — text-white
+
+Cards (data from src/data/testimonials.js):
+Each card:
+- bg-white/5 border border-white/10 rounded-2xl p-8 mx-3
+- Star rating: 5 gold stars (FaStar from react-icons)
+- Quote text: text-white/80 italic leading-relaxed mt-4
+- Bottom: client avatar placeholder circle + name (text-white font-bold)
+  + company (text-muted text-sm)
+- Large quotation mark: absolute top-4 right-6 text-primary/20 
+  text-8xl font-serif
+
+Testimonials Data (testimonials.js):
+[
+  {
+    id: 1,
+    name: "Sarah Johnson",
+    company: "CEO, StyleHub",
+    rating: 5,
+    quote: "Working with [Name] transformed our online presence. 
+    Our organic traffic tripled in just 3 months. Absolutely brilliant!"
+  },
+  {
+    id: 2,
+    name: "Michael Chen",
+    company: "Founder, TechFlow SaaS",
+    rating: 5,
+    quote: "The content strategy delivered exceeded all expectations. 
+    Our blog now drives 60% of our monthly leads. Highly recommend!"
+  },
+  {
+    id: 3,
+    name: "Amira Patel",
+    company: "Marketing Manager, HealthPlus",
+    rating: 5,
+    quote: "Professional, reliable, and results-driven. Our Google 
+    rankings improved dramatically and so did our revenue."
+  }
+]
+
+
+──────────────────────────────────────────
+7. Blog.jsx
+──────────────────────────────────────────
+Layout:
+- bg-light
+- Centered section heading
+- 3-column card grid
+
+Section Header:
+- Label: "FROM THE BLOG"
+- H2: "Insights on SEO & Content Marketing"
+- "View All Posts →" link right-aligned
+
+Cards (data from src/data/blog.js):
+Each card:
+- White bg, rounded-2xl, overflow-hidden, hover:shadow-lg transition
+- Top image placeholder: h-48 bg-gradient (different color per card)
+  with category badge overlaid
+- Body: p-6
+  * Category: text-primary text-xs font-semibold uppercase tracking-wide
+  * Title: font-bold text-dark text-lg mt-1 hover:text-primary transition
+  * Date + read time: text-muted text-sm mt-2 flex gap-2
+  * Excerpt: text-body text-sm mt-2 line-clamp-2
+  * "Read More →" text-primary font-medium mt-4
+
+Blog Data (blog.js):
+[
+  {
+    id: 1,
+    category: "SEO",
+    title: "10 On-Page SEO Techniques That Still Work in 2025",
+    date: "April 12, 2025",
+    readTime: "5 min read",
+    excerpt: "On-page SEO is the foundation of any successful search 
+    strategy. Here are the techniques that are still driving results.",
+    link: "#",
+    gradient: "from-indigo-400 to-purple-500"
+  },
+  {
+    id: 2,
+    category: "Content Writing",
+    title: "How to Write Blog Posts That Actually Rank on Google",
+    date: "March 28, 2025",
+    readTime: "7 min read",
+    excerpt: "Great content alone is not enough. Discover the content 
+    writing framework I use to create posts that rank and convert.",
+    link: "#",
+    gradient: "from-sky-400 to-cyan-500"
+  },
+  {
+    id: 3,
+    category: "SEO",
+    title: "Keyword Research in 2025: The Complete Beginner's Guide",
+    date: "March 10, 2025",
+    readTime: "9 min read",
+    excerpt: "Keyword research has evolved. Here is the exact process 
+    I follow to find low-competition, high-intent keywords that convert.",
+    link: "#",
+    gradient: "from-rose-400 to-pink-500"
+  }
+]
+
+
+──────────────────────────────────────────
+8. Contact.jsx
+──────────────────────────────────────────
+Layout:
+- Two-column: left = contact info, right = form
+
+Left Column:
+- H2: "Let's Work Together"
+- Paragraph: "Have a project in mind? I'd love to hear about it."
+- Contact info items (icon + text):
+  * Email: your@email.com
+  * Location: [Your City, Country]
+  * Availability: Open to Freelance Projects
+- Social links row: LinkedIn, Twitter icons — 
+  circle icon buttons bg-primary/10 hover:bg-primary hover:text-white
+
+Right Column (Form):
+- White bg, rounded-2xl, shadow-sm, p-8, border border-border
+- Fields:
+  * Full Name (text input)
+  * Email Address (email input)
+  * Subject (text input)
+  * Message (textarea, rows=5)
+- All inputs: border border-border rounded-xl px-4 py-3 w-full 
+  focus:outline-none focus:border-primary focus:ring-2 
+  focus:ring-primary/20 transition
+- Submit button: full width, bg-primary text-white rounded-full 
+  py-4 font-semibold hover:bg-indigo-700 transition
+- Use useState for form fields and submission state
+- On submit: POST to Formspree endpoint
+- Show success message after submission: 
+  "✅ Message sent! I'll get back to you within 24 hours."
+
+
+──────────────────────────────────────────
+9. Footer.jsx
+──────────────────────────────────────────
+Layout:
+- bg-dark text-white
+- Three rows: top (logo + nav links), middle (social icons), 
+  bottom (copyright)
+
+Top row:
+- Logo left: "[Your Name]" in Sora, text-primary font-bold text-xl
+- Nav links center: About, Services, Portfolio, Blog, Contact
+  (text-white/70 hover:text-primary transition text-sm)
+
+Middle row:
+- Centered social icon buttons: LinkedIn, Twitter, GitHub
+  (bg-white/10 hover:bg-primary rounded-full p-3)
+- Thin divider line above and below
+
+Bottom row:
+- "© 2025 [Your Name]. All rights reserved." — text-white/50 text-sm
+- "Built with ❤️ for better rankings." — text-white/30 text-xs
+
+
+═══════════════════════════════════════════
+📄 App.jsx
+═══════════════════════════════════════════
+
+Import and render all components in this order:
+<Navbar />
+<Hero />
+<About />
+<Services />
+<Portfolio />
+<Testimonials />
+<Blog />
+<Contact />
+<Footer />
+
+Initialize AOS in useEffect:
+  AOS.init({ duration: 700, easing: "ease-out", once: true })
+
+Wrap everything in <HelmetProvider> from react-helmet-async.
+
+Add <Helmet> with:
+  title: "[Your Name] | SEO Expert & Content Writer"
+  meta description: "Professional SEO expert and content writer 
+  helping brands rank higher and grow organic traffic. 
+  Available for freelance projects."
+  Open Graph tags: og:title, og:description, og:type, og:image
+
+
+═══════════════════════════════════════════
+♿ ACCESSIBILITY & SEO
+═══════════════════════════════════════════
+- Use semantic HTML: <header>, <main>, <section>, <article>, <footer>
+- Every section must have a unique id (for scroll navigation)
+- All images must have descriptive alt text
+- All buttons and links must have aria-labels
+- Color contrast must meet WCAG AA standard
+- Add aria-current="page" to active nav links
+
+Create public/robots.txt:
+  User-agent: *
+  Allow: /
+  Sitemap: https://yourwebsite.com/sitemap.xml
+
+Create public/sitemap.xml with:
+  Home page entry with lastmod today's date
+
+
+═══════════════════════════════════════════
+📱 RESPONSIVENESS RULES
+═══════════════════════════════════════════
+- Mobile first — base styles for mobile, then md: and lg: breakpoints
+- Hero: single column on mobile, two columns on lg:
+- About: single column on mobile, two columns on lg:
+- Services: 1 col on mobile, 2 on md, 3 on lg
+- Portfolio: 1 col on mobile, 2 on md, 3 on lg
+- Blog: 1 col on mobile, 2 on md, 3 on lg
+- Contact: 1 col on mobile, 2 on lg
+- Navbar: hamburger menu on mobile, full links on md
+
+
+═══════════════════════════════════════════
+✅ FINAL CHECKLIST — DO ALL OF THESE
+═══════════════════════════════════════════
+[ ] All 9 components built and connected in App.jsx
+[ ] All 4 data files created with realistic data
+[ ] Tailwind custom colors configured in tailwind.config.js
+[ ] Google Fonts imported in index.html
+[ ] AOS initialized and applied to every section
+[ ] React Scroll working on all nav links
+[ ] Mobile hamburger menu working
+[ ] Contact form connected to Formspree with success message
+[ ] React Helmet meta tags added
+[ ] robots.txt and sitemap.xml created
+[ ] All images have alt text
+[ ] Fully responsive on mobile, tablet, desktop
+[ ] No console errors
+[ ] Smooth scroll and hover animations working

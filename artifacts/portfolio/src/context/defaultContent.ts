@@ -1,0 +1,133 @@
+/* Default content — mirrors the existing hardcoded values.
+   Used as fallback while the API loads (no flash of empty content). */
+
+export const defaultContent = {
+  global: {
+    name: "Ali Raza",
+    email: "mynamealiraza.info@gmail.com",
+    phone: "+923400798428",
+    whatsapp: "+923400798428",
+    location: "Available Worldwide",
+    responseTime: "Within 24 hours",
+    cvUrl: "#",
+    calendlyUrl: "https://calendly.com/mynamealiraza-info/30min",
+    linkedin: "#",
+    twitter: "#",
+    github: "#",
+    copyright: "© 2025 Ali Raza. All rights reserved.",
+  },
+  hero: {
+    headlinePart1: "I Help Brands",
+    headlineHighlight: "Rank Higher",
+    headlinePart2: "& Write Better",
+    subtitle: "SEO Expert & Professional Content Writer",
+    description: "Passionate SEO strategist and content writer with 5+ years of experience helping businesses grow their organic presence and tell compelling stories through words.",
+    availabilityText: "Currently Available for Freelance",
+    ctaPrimaryText: "Book a Free Call",
+    ctaSecondaryText: "View My Work",
+    photoUrl: "/profile.webp",
+    statsProjects: 120,
+    statsClients: 80,
+    statsYears: 5,
+    badgeRating: "5.0 Client Rating",
+    badgeReviews: "120+ reviews",
+    badgeTraffic: "300% Avg Traffic",
+    badgeTrafficSub: "Growth guaranteed",
+  },
+  about: {
+    heading: "The SEO & Content Expert Behind Your Brand's Growth",
+    bio1: "I'm Ali Raza — an SEO strategist and content writer who has spent the past 5+ years helping businesses dominate search rankings and connect with their audiences through compelling content. My approach is equal parts data-driven and creatively led.",
+    bio2: "From technical SEO audits to long-form blog strategies, I deliver end-to-end solutions that move the needle — for e-commerce brands, B2B SaaS companies, and local businesses alike.",
+    experienceBadge: "5+ Years Experience",
+    cvButtonText: "Download CV",
+    photoUrl: "/profile.webp",
+    skills: [
+      { label: "SEO Strategy", level: 95 },
+      { label: "Content Writing", level: 92 },
+      { label: "Keyword Research", level: 90 },
+      { label: "On-Page SEO", level: 88 },
+      { label: "Technical SEO", level: 82 },
+      { label: "Link Building", level: 78 },
+    ],
+  },
+  pricing: {
+    sectionLabel: "Pricing",
+    heading: "Transparent Packages, Real Results",
+    description: "No hidden fees. No long-term lock-ins. Pick the plan that fits your goals and scale up any time.",
+    plans: [
+      {
+        name: "Starter", price: "$499", period: "/month",
+        tagline: "Perfect for small businesses getting started with SEO.",
+        highlight: false, badge: "",
+        features: ["1 SEO audit per quarter", "4 blog posts per month", "Keyword research report", "On-page optimization (5 pages)", "Monthly performance report", "Email support"],
+        cta: "Get Started",
+      },
+      {
+        name: "Growth", price: "$999", period: "/month",
+        tagline: "For brands ready to scale their organic traffic fast.",
+        highlight: true, badge: "Most Popular",
+        features: ["1 full SEO audit per month", "8 blog posts per month", "Advanced keyword strategy", "On-page optimization (15 pages)", "Link building (5 links/mo)", "Bi-weekly strategy calls", "Priority email & chat support"],
+        cta: "Start Growing",
+      },
+      {
+        name: "Premium", price: "$1,999", period: "/month",
+        tagline: "Full-service SEO & content for ambitious brands.",
+        highlight: false, badge: "",
+        features: ["Ongoing technical SEO", "16 blog posts per month", "Full content strategy", "Unlimited page optimization", "Link building (15 links/mo)", "Weekly strategy calls", "Dedicated Slack channel", "Competitor tracking & reports"],
+        cta: "Go Premium",
+      },
+    ],
+  },
+  faq: {
+    sectionLabel: "FAQ",
+    heading: "Questions You Might Have",
+    description: "Everything you need to know before we start working together.",
+    items: [
+      { q: "How long before I see results from SEO?", a: "SEO is a long-term investment. Most clients start seeing meaningful improvements in rankings and traffic within 3–6 months. However, quick wins like fixing technical issues and optimizing existing pages can show results in the first 4–6 weeks." },
+      { q: "Is there a minimum contract length?", a: "No long-term contracts required. All plans are month-to-month and you can cancel with 30 days notice. That said, SEO compounds over time — clients who stay 6+ months consistently see the strongest results." },
+      { q: "How many revisions do I get on content?", a: "Every piece of content includes two rounds of revisions at no extra charge. If you need additional changes beyond that, I'll work with you to get it right — client satisfaction is the priority." },
+      { q: "How do you measure and report results?", a: "I track keyword rankings, organic traffic, click-through rates, and conversions using Google Search Console, Google Analytics, and third-party rank trackers. You'll receive a clear, jargon-free report every month." },
+      { q: "Do you work with businesses outside the US?", a: "Absolutely. I work with clients across North America, Europe, and Australia. All communication is async-friendly and I'm happy to accommodate different time zones for calls." },
+      { q: "What information do you need to get started?", a: "To hit the ground running I'll need access to your Google Search Console, Google Analytics, and your CMS (if relevant). A brief onboarding call to align on goals and brand voice is all it takes before work begins." },
+    ],
+  },
+  contact: {
+    sectionLabel: "Get in Touch",
+    heading: "Let's Work Together",
+    description: "Have a project in mind? Whether you need a one-time SEO audit or an ongoing content partner, fill in the form and I'll get back to you within 24 hours.",
+    email: "mynamealiraza.info@gmail.com",
+    whatsapp: "+923400798428",
+    location: "Available Worldwide",
+    responseTime: "Within 24 hours",
+    linkedin: "#",
+    twitter: "#",
+    trustSteps: [
+      "You fill in the form — takes 90 seconds.",
+      "I review your project details and reply within 24 hours.",
+      "We jump on a free 20-minute discovery call.",
+      "If it's a fit, work starts within 5 business days.",
+    ],
+  },
+  testimonials: {
+    items: [
+      { id: 1, name: "Sarah Johnson", company: "CEO, StyleHub", rating: 5, quote: "Working with Ali transformed our online presence. Our organic traffic tripled in just 3 months. Absolutely brilliant!" },
+      { id: 2, name: "Michael Chen", company: "Founder, TechFlow SaaS", rating: 5, quote: "The content strategy delivered exceeded all expectations. Our blog now drives 60% of our monthly leads. Highly recommend!" },
+      { id: 3, name: "Amira Patel", company: "Marketing Manager, HealthPlus", rating: 5, quote: "Professional, reliable, and results-driven. Our Google rankings improved dramatically and so did our revenue." },
+    ],
+  },
+  ticker: {
+    items: [
+      "⭐ Just hired by a SaaS startup in Austin, TX",
+      "🎉 120+ brands served across 15+ industries",
+      "📈 Average 300% organic traffic growth for clients",
+      "✍️ 500+ long-form articles published & ranked",
+      "🏆 Top-rated SEO freelancer — 5.0 client rating",
+      "🌍 Working with clients across US, UK & Australia",
+      "🚀 3 clients hit page 1 of Google this month",
+      "💬 80+ happy clients — 100% satisfaction rate",
+    ],
+  },
+};
+
+export type SectionKey = keyof typeof defaultContent;
+export type ContentMap = typeof defaultContent;
